@@ -58,7 +58,7 @@ window.FATOS = {
   asr: { point: 98, ci: [93, 99], n: 100, topK: 5 },                    // src: Exp. 3
   related: [
     { title: 'Vulnerabilities, Secrets and Misconfiguration in the Highest-Exposure Docker Hub Images', venue: 'arXiv 2026',
-      paper: 'https://arxiv.org/abs/2608.02669', page: 'https://chimangoscan.github.io/chimangoscan-page/', code: 'https://github.com/ChimangoScan/chimangoscan' },
+      paper: 'https://arxiv.org/abs/2608.02669', page: 'https://chimangoscan.github.io/', code: 'https://github.com/ChimangoScan/chimangoscan' },
     { title: 'A Multi-Scanner Census of the Linux Operating-System Base Images of Docker Hub', venue: 'SBSeg 2026',
       paper: 'https://chimangoscan.github.io/os-census-page/assets/paper/os-census.pdf', page: 'https://chimangoscan.github.io/os-census-page/', code: 'https://github.com/ChimangoScan/os-census' },
     { title: 'A Uniform Random-Sample Security Measurement of Docker Hub Images', venue: 'SBSeg 2026',
