@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:03.687
+RAGtrap, revogação de fontes e consulta indexada
+
+00:00:03.687 --> 00:00:06.317
+de proveniência para corpora RAG envenenados.
+
+00:00:07.806 --> 00:00:11.181
+Uma consulta de hash revela a fonte de um trecho envenenado.
+
+00:00:11.759 --> 00:00:14.557
+Revogar a fonte remove só os trechos dela.
+
+00:00:15.796 --> 00:00:18.344
+Cinco trechos envenenados por pergunta bastam
+
+00:00:18.344 --> 00:00:20.710
+para o modelo dar a resposta do atacante.
+
+00:00:21.938 --> 00:00:24.075
+O RAGtrap assina cada trecho com Ed25519,
+
+00:00:25.556 --> 00:00:30.217
+registrando a fonte e o hash SHA-256, e guarda dois índices.
+
+00:00:31.464 --> 00:00:36.738
+Rastrear um trecho leva 78,7 microssegundos e nenhuma requisição a um modelo.
+
+00:00:37.315 --> 00:00:43.323
+O RAGForensics leva 21.026 vezes mais, e o RAGOrigin, 819.
+
+00:00:44.566 --> 00:00:50.862
+Apagar documentos inteiros remove 1.290 chunks, 672 deles limpos.
+
+00:00:51.439 --> 00:00:55.331
+Revogar a fonte remove só os 618 do atacante.
+
+00:00:56.564 --> 00:00:58.713
+Se o texto mudou depois da ingestão,
+
+00:00:58.740 --> 00:01:04.759
+o hash não casa e o recall cai de 0,99 para 0,69, mas sem palpite.
+
+00:01:05.336 --> 00:01:07.738
+O RAGtrap recupera, não detecta.
