@@ -1,0 +1,74 @@
+/* Opening figure: the steps, the pinboard, the lookup console and the three numbers. */
+.cc-abertura .cc-vista { padding: clamp(14px, 2vw, 30px) clamp(16px, 3vw, 52px) clamp(14px, 2vw, 28px); }
+
+.ab-passos { list-style: none; margin: 0 auto clamp(10px, 1.6vw, 20px); padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; }
+.ab-passos li {
+  display: inline-flex; align-items: center; gap: 0.5em; font-size: clamp(0.82rem, 0.3vw + 0.74rem, 1.02rem); line-height: 1;
+  padding: 0.5em 0.95em 0.5em 0.75em; border: 1px solid var(--regua); border-radius: 999px; color: var(--sepia);
+  background: rgba(255, 253, 255, 0.4); transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.ab-passo-ic { display: inline-flex; }
+.ab-passos li.feito { color: var(--nanquim); border-color: rgba(var(--tinta-rgb), 0.5); }
+.ab-passos li.ativo { background: var(--nanquim); border-color: var(--nanquim); color: var(--papel); }
+
+.ab-quadro { position: relative; width: 100%; max-width: 1180px; margin: 0 auto; }
+.ab-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ab-svg text { font-family: var(--serif); }
+.ab-carta, .ab-fonte { cursor: default; }
+.ab-esquema { position: absolute; right: 0; bottom: -4px; }
+.cc-b-estreito .ab-esquema { bottom: -6px; }
+
+.ab-carimbo { mix-blend-mode: multiply; }
+
+/* the console: suspect passage, its hash, the recorded source */
+.ab-consola {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+  margin: clamp(16px, 2.4vw, 28px) auto 0; min-height: 2.6rem; font-size: clamp(0.86rem, 0.3vw + 0.78rem, 1.05rem); color: var(--sepia);
+}
+.ab-c-item { display: inline-flex; align-items: center; gap: 0.55em; }
+.ab-c-cartao { display: inline-block; width: 0.95em; height: 1.2em; border-radius: 2px; border: 1.5px solid var(--veneno); background: repeating-linear-gradient(180deg, var(--veneno) 0 2px, transparent 2px 5px); background-clip: content-box; padding: 2px 2.5px; }
+.ab-c-seta { display: inline-flex; color: var(--sepia-clara); transition: color 0.3s; }
+.ab-c-hash { font-family: var(--mono); font-size: 0.95em; background: rgba(var(--tinta-rgb), 0.06); padding: 0.3em 0.7em; border-radius: 3px; color: var(--nanquim); white-space: nowrap; }
+.ab-c-rot { color: var(--sepia); font-size: 0.85em; margin-right: 0.35em; }
+.ab-c-valor { font-weight: 400; display: inline-block; min-width: 18.5ch; text-align: left; letter-spacing: 0.02em; }
+.ab-c-fonte span { color: var(--sepia); }
+.ab-c-etiqueta { display: inline-block; width: 1.55em; height: 1.1em; border-radius: 3px; background: var(--sepia-clara); transition: background 0.3s; }
+.ab-c-fonte b { font-weight: 600; color: var(--sepia-clara); transition: color 0.3s; }
+.ab-c-ligada b { color: var(--veneno-escuro); }
+.ab-c-ligada .ab-c-etiqueta { background: var(--veneno-escuro) !important; }
+.ab-c-ligada ~ .ab-c-seta, .ab-consola:has(.ab-c-ligada) .ab-c-seta { color: var(--ouro); }
+.ab-c-fonte:not(.ab-c-ligada) .ab-c-etiqueta { background: var(--sepia-clara) !important; }
+
+/* the three numbers */
+.ab-numeros { list-style: none; margin: clamp(14px, 2vw, 26px) 0 0; padding: clamp(10px, 1.4vw, 18px) 0 0; border-top: 1px dashed var(--regua); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 40px); }
+.ab-n-linha {
+  display: grid; grid-template-rows: auto 1fr; justify-items: start; gap: 0.35em; width: 100%; height: 100%; margin: 0; padding: 8px 10px 10px; text-align: left; cursor: pointer;
+  background: transparent; border: 0; border-radius: 3px; color: var(--nanquim); font: inherit; line-height: 1.22; transition: background 0.2s;
+}
+.ab-n-linha:hover, .ab-n-linha:focus-visible { background: rgba(var(--tinta-rgb), 0.05); }
+.ab-foco-a .ab-n-a, .ab-foco-b .ab-n-b, .ab-foco-c .ab-n-c { background: rgba(var(--tinta-rgb), 0.07); }
+.ab-n-num { display: inline-flex; align-items: baseline; gap: 0.18em; }
+.ab-n { display: inline-block; font-weight: 600; font-size: clamp(2.4rem, 2.8vw + 0.7rem, 4.8rem); line-height: 1; letter-spacing: -0.01em; }
+.ab-u { font-size: clamp(1.2rem, 1vw + 0.7rem, 1.9rem); color: var(--ouro-escuro); font-weight: 600; }
+.ab-n-txt { font-size: clamp(0.95rem, 0.35vw + 0.85rem, 1.28rem); color: var(--nanquim); max-width: 22em; }
+.ab-n-a .ab-n { color: var(--ouro-escuro); }
+.ab-n-b .ab-n { color: var(--veneno-escuro); }
+.ab-n-c .ab-n { color: var(--nanquim); }
+
+/* what a number lights on the board */
+.ab-foco-b .ab-fantasma { opacity: 1 !important; stroke-width: 2.2; }
+.ab-foco-c .ab-benigna .ab-corpo { stroke-width: 2.2; stroke-opacity: 1; }
+.ab-foco-a .ab-halo { opacity: 1 !important; }
+.ab-foco-a .ab-busca { opacity: 1 !important; }
+
+@media (max-width: 760px) {
+  .ab-numeros { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ab-n-linha { grid-template-columns: minmax(0, 7.2rem) minmax(0, 1fr); grid-template-rows: none; align-items: center; column-gap: 12px; padding: 8px 6px; }
+  .ab-numeros li + li { border-top: 1px dashed var(--regua); }
+  .ab-n { font-size: 2.4rem; }
+  .ab-consola { flex-direction: column; font-size: 0.85rem; gap: 4px; min-height: 0; }
+  .ab-c-seta svg { transform: rotate(90deg); }
+  .ab-c-valor { min-width: 18ch; }
+  .ab-passos li { font-size: 0.74rem; padding: 0.45em 0.7em 0.45em 0.55em; }
+  .ab-passo-ic svg { width: 14px; height: 14px; }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGtrap: Source Revocation and Indexed Provenance Lookup for Poisoned RAG Corpora</title>
+<meta name="description" content="RAGtrap records a signed provenance entry for every passage at ingestion. Tracing a suspect passage is then one hash lookup and no language-model request, and revoking a compromised source removes only its passages.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RAGtrap: Source Revocation and Indexed Provenance Lookup for Poisoned RAG Corpora">
+<meta property="og:description" content="One hash lookup names the source. Revoking it removes only its passages. Recovery for poisoned RAG corpora (SBSeg 2026, WTICG).">
+<meta property="og:url" content="https://ragtrap.github.io/">
+<meta property="og:image" content="https://ragtrap.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<link rel="icon" href="favicon-32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<meta name="theme-color" content="#251a3d">
+<link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo" data-t="pular">Skip to content</a>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="RAGtrap">
+    <img src="assets/logos/marca.png" alt="" width="34" height="34">
+    <span>RAGtrap</span>
+  </a>
+  <nav aria-label="Sections" data-ta="nav-rotulo">
+    <a href="#inicio" data-t="nav-inicio">Overview</a>
+    <a href="#resumo" data-t="nav-resumo">Abstract</a>
+    <a href="#resultados" data-t="nav-resultados">Results</a>
+    <a href="#video" data-t="nav-video">Video</a>
+    <a href="#citar" data-t="nav-citar">BibTeX</a>
+  </nav>
+  <div class="linguas" role="group" aria-label="Language" data-ta="linguas-rotulo">
+    <span class="linguas-ic" data-icone="globe" aria-hidden="true"></span>
+    <button type="button" data-lingua="en" aria-pressed="true" title="English" lang="en">EN</button>
+    <button type="button" data-lingua="pt" aria-pressed="false" title="Português" lang="pt-BR">PT</button>
+    <button type="button" data-lingua="es" aria-pressed="false" title="Español" lang="es">ES</button>
+  </div>
+  <a class="botao botao-cheio botao-topo" href="assets/paper/ragtrap.pdf" data-icone="file-text"><span data-t="botao-artigo">Paper</span></a>
+</header>
+
+<main id="conteudo">
+
+<section class="abertura" id="inicio" aria-labelledby="titulo-principal">
+  <div class="abertura-texto">
+    <p class="sobretitulo"><span data-t="sobretitulo">SBSeg 2026, Undergraduate Research Workshop (WTICG)</span></p>
+    <h1 id="titulo-principal">RAGtrap: Source Revocation and Indexed Provenance Lookup for Poisoned&nbsp;RAG&nbsp;Corpora</h1>
+    <p class="lema" data-t="lema">One hash lookup names the source. Revoking it removes only its passages.</p>
+    <ul class="autores" aria-label="Authors" data-ta="autores-rotulo">
+      <li><a href="https://kapelinski.dev">Cristhian Kapelinski</a><a class="orcid" href="https://orcid.org/0009-0005-5750-022X" aria-label="ORCID, Cristhian Kapelinski" data-icone="orcid"></a></li>
+      <li><a href="https://diegokreutz.github.io/">Diego Kreutz</a><a class="orcid" href="https://orcid.org/0000-0003-0830-0238" aria-label="ORCID, Diego Kreutz" data-icone="orcid"></a></li>
+    </ul>
+    <p class="afiliacao"><img src="assets/logos/unipampa.png" alt="" width="22" height="22"> <span data-t="afiliacao">AI Horizon Labs, Federal University of Pampa (UNIPAMPA), Brazil</span></p>
+    <div class="acoes">
+      <a class="botao botao-cheio" href="assets/paper/ragtrap.pdf" data-icone="file-text"><span data-t="botao-artigo">Paper</span></a>
+      <a class="botao" href="https://doi.org/10.5753/sbseg_estendido.2026.29850" data-icone="book-open"><span>DOI</span></a>
+      <a class="botao" href="https://github.com/CristhianKapelinski/sbseg2026-ragtrap" data-icone="code-xml"><span data-t="botao-codigo">Code</span></a>
+      <a class="botao" href="#video" data-icone="play"><span data-t="botao-video">Video</span></a>
+      <a class="botao" href="#citar" data-icone="quote"><span>BibTeX</span></a>
+    </div>
+  </div>
+  <figure class="figura-cap figura-abertura" id="fig-abertura" data-cap="abertura"></figure>
+</section>
+
+<section class="secao secao-video" id="video" aria-labelledby="t-video" hidden>
+  <h2 id="t-video" data-t="video-titulo">The paper in one minute.</h2>
+  <div class="moldura-video">
+    <video id="filme" controls preload="metadata" playsinline>
+      <source src="" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="">
+    </video>
+  </div>
+</section>
+
+<section class="secao resumo" id="resumo" aria-labelledby="t-resumo">
+  <h2 id="t-resumo"><span data-t="resumo-titulo">Abstract</span></h2>
+  <p data-t="resumo">Retrieval-augmented generation (RAG) answers questions from passages retrieved out of a corpus, and poisoned passages can steer those answers: in a published attack, 5 passages per target question sufficed to produce the attacker's chosen answer. Once a source is known to be compromised, recovery means finding the passages it supplied and removing them without discarding unrelated content. RAGtrap records a signed provenance entry for every passage at ingestion, indexed by source and by content hash. Tracing a suspect passage is then one hash lookup and no language-model request, against one or more per passage for post-incident attribution in the literature. Revoking a source removes only its passages, whereas deleting whole documents also discards benign ones. Exact hashing cannot attribute content changed after ingestion, nor content supplied by more than one source, so RAGtrap supports recovery from a known compromised source but does not detect or prevent poisoning.</p>
+</section>
+
+<section class="secao resultados" id="resultados" aria-labelledby="t-resultados">
+  <h2 id="t-resultados" data-t="resultados-titulo">Results</h2>
+  <article class="resultado" aria-labelledby="t-r1">
+    <div class="resultado-texto">
+      <h3 id="t-r1" data-t="r1-titulo">A source in one lookup, with no model request.</h3>
+      <p data-t="r1-p">For each of 1,000 suspect passages, RAGtrap reads the source recorded at ingestion in 78.7&nbsp;µs and sends no request to a language model. RAGForensics takes 1.7&nbsp;s and one request per passage, and RAGOrigin takes 64.5&nbsp;ms and two. On the reference machine, those latencies are 21,026 and 819 times the lookup latency.</p>
+    </div>
+    <figure class="figura-cap" id="fig-r1" data-cap="r1"></figure>
+  </article>
+  <article class="resultado" aria-labelledby="t-r2">
+    <div class="resultado-texto">
+      <h3 id="t-r2" data-t="r2-titulo">Revoking a source removes no clean chunk.</h3>
+      <p data-t="r2-p">Deleting every document that holds a poisoned passage removes 1,290 chunks, and 672 of them are clean, a false-purge rate of 0.52. Revoking the source through its index removes the 618 chunks the attacker supplied and none from a benign source. On the full corpus of 4,364,162 chunks, locating and deleting 100 chunks takes 42.8&nbsp;µs through the index and 208&nbsp;ms by scanning.</p>
+    </div>
+    <figure class="figura-cap" id="fig-r2" data-cap="r2"></figure>
+  </article>
+  <article class="resultado" aria-labelledby="t-r3">
+    <div class="resultado-texto">
+      <h3 id="t-r3" data-t="r3-titulo">What it cannot match exactly, it leaves unattributed.</h3>
+      <p data-t="r3-p">A hash matches only the exact bytes that were admitted. When a suspect passage is rewritten after ingestion, recall falls from 0.99 to 0.69 at a drift fraction of 0.3 and to 0.50 at 0.5. Precision stays at 1.00, because the lookup returns no attribution rather than a guess.</p>
+    </div>
+    <figure class="figura-cap" id="fig-r3" data-cap="r3"></figure>
+  </article>
+</section>
+
+<section class="secao citar" id="citar" aria-labelledby="t-citar">
+  <h2 id="t-citar" data-t="citar-titulo">Cite</h2>
+  <div class="bibtex">
+    <button type="button" class="botao copiar" id="copiar" data-icone="copy"><span data-t="copiar">Copy BibTeX</span></button>
+    <pre><code id="bibtex-texto"></code></pre>
+  </div>
+  <div class="relacionados">
+    <h3 data-t="relacionados-titulo">More from the same authors</h3>
+    <ul id="lista-relacionados"></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <p data-t="rodape-1"><strong>Notes.</strong> RAGtrap is a recovery layer and not a detector. An external detector or analyst must first identify a suspect chunk or a compromised source. The prototype keeps chunks and records in memory, so the latencies leave out vector-database persistence, network access, cache invalidation and detector latency. Every number on this page comes from the paper.</p>
+  <p data-t="rodape-2">Code at <a href="https://github.com/CristhianKapelinski/sbseg2026-ragtrap">github.com/CristhianKapelinski/sbseg2026-ragtrap</a>.</p>
+</footer>
+
+<script src="js/fatos.js"></script>
+<script src="js/icones.js"></script>
+<script src="js/textos.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
